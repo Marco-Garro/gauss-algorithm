@@ -1,5 +1,6 @@
 #include "libs/matrix_lib.h"
 #include "libs/pivot.h"
+#define DEBUG 0
 
 int main(int argc, char* argv[]){
     if(argc != 4){
@@ -24,8 +25,11 @@ int main(int argc, char* argv[]){
     int* pivot = getPivot(matrix, rows, rowOffset, columnOffset);
     while (pivot) {
         killColumn(matrix, rows, columns, rowOffset, columnOffset);
-        printf("after kill\n");
-        displayMatrix(matrix, rows, columns);
+
+        if (DEBUG) {
+            printf("after kill\n");
+            displayMatrix(matrix, rows, columns);
+        }
 
         rowOffset++;
         while (checkZerosColumn(matrix, rows, rowOffset, columnOffset) && columnOffset <= rows)

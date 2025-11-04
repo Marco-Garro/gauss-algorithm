@@ -1,5 +1,6 @@
 #ifndef PIVOT_H_
 #define PIVOT_H_
+#define DEBUG 0
 #include "matrix_lib.h"
 
 
@@ -13,11 +14,13 @@ inline int* getPivot(int** matrix, int rows, int rowOffset, int columnOffset) {
     for (; i < rows; i++) {
         if (matrix[i][columnOffset] != 0) {
             if (!i) {
-                printf("pivot: %d\n", *(*(matrix+rowOffset)+columnOffset));
+                if (DEBUG)
+                    printf("pivot: %d\n", *(*(matrix+rowOffset)+columnOffset));
                 return *(matrix+rowOffset)+columnOffset;
             }
             swapRows(matrix, rowOffset,i);
-            printf("pivot: %d\n", *(*(matrix+rowOffset)+columnOffset));
+            if (DEBUG)
+                printf("pivot: %d\n", *(*(matrix+rowOffset)+columnOffset));
             return *(matrix+rowOffset)+columnOffset;
         }
     }
